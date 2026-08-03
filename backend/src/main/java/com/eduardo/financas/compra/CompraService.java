@@ -63,6 +63,28 @@ public class CompraService {
         return compraRepository.save(compra);
     }
 
+    public Compra atualizar(Long id, Long cartaoId, Long categoriaId, String descricao, BigDecimal valorTotal,
+                             LocalDate dataCompra, int numeroParcelas) {
+        Long usuarioId = usuarioContexto.idUsuarioAtual();
+        Compra compra = buscarPorId(id);
+
+        Cartao cartao = cartaoRepository.findByIdAndUsuarioId(cartaoId, usuarioId)
+                .orElseThrow(() -> new EntityNotFoundException("Cartão não encontrado: " + cartaoId));
+        Categoria categoria = categoriaRepository.findByIdAndUsuarioId(categoriaId, usuarioId)
+                .orElseThrow(() -> new EntityNotFoundException("Categoria não encontrada: " + categoriaId));
+
+        compra.setCartao(cartao);
+        compra.setCategoria(categoria);
+        compra.setDescricao(descricao);
+        compra.setValorTotal(valorTotal);
+        compra.setDataCompra(dataCompra);
+        compra.setNumeroParcelas(numeroParcelas);
+
+        compra.getParcelas().clear();
+        gerarParcelas(compra);
+        return compra;
+    }
+
     public void deletar(Long id) {
         compraRepository.delete(buscarPorId(id));
     }

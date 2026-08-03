@@ -130,7 +130,7 @@ export class ComprasListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(CompraFormDialogComponent, { width: '480px' });
+    const ref = this.dialog.open(CompraFormDialogComponent, { width: '480px', data: {} });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -141,6 +141,22 @@ export class ComprasListComponent implements OnInit {
           this.carregar();
         },
         error: (err) => this.notification.erro(mensagemErro(err, 'Não foi possível criar a compra.')),
+      });
+    });
+  }
+
+  editar(compra: Compra): void {
+    const ref = this.dialog.open(CompraFormDialogComponent, { width: '480px', data: { compra } });
+    ref.afterClosed().subscribe((request) => {
+      if (!request) {
+        return;
+      }
+      this.compraService.atualizar(compra.id, request).subscribe({
+        next: () => {
+          this.notification.sucesso('Compra atualizada com sucesso.');
+          this.carregar();
+        },
+        error: (err) => this.notification.erro(mensagemErro(err, 'Não foi possível atualizar a compra.')),
       });
     });
   }

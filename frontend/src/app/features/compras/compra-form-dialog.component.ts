@@ -2,17 +2,21 @@ import { NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { forkJoin } from 'rxjs';
 import { Cartao } from '../../core/models/cartao.model';
 import { Categoria } from '../../core/models/categoria.model';
-import { CompraRequest } from '../../core/models/compra.model';
+import { Compra, CompraRequest } from '../../core/models/compra.model';
 import { CartaoService } from '../../core/services/cartao.service';
 import { CategoriaService } from '../../core/services/categoria.service';
 import { toIsoDate } from '../../shared/date.util';
+
+export interface CompraFormDialogData {
+  compra?: Compra;
+}
 
 @Component({
   selector: 'app-compra-form-dialog',
@@ -34,17 +38,20 @@ export class CompraFormDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<CompraFormDialogComponent>);
   private readonly cartaoService = inject(CartaoService);
   private readonly categoriaService = inject(CategoriaService);
+  private readonly data = inject<CompraFormDialogData>(MAT_DIALOG_DATA);
+
+  readonly editando = !!this.data.compra;
 
   cartoes: Cartao[] = [];
   categorias: Categoria[] = [];
 
   readonly form = this.fb.nonNullable.group({
-    cartaoId: [null as unknown as number, Validators.required],
-    categoriaId: [null as unknown as number, Validators.required],
-    descricao: ['', [Validators.required, Validators.maxLength(255)]],
-    valorTotal: [null as unknown as number, [Validators.required, Validators.min(0.01)]],
-    dataCompra: [toIsoDate(new Date()), Validators.required],
-    numeroParcelas: [1, [Validators.required, Validators.min(1)]],
+    cartaoId: [this.data.compra?.cartaoId ?? (null as unknown as number), Validators.required],
+    categoriaId: [this.data.compra?.categoriaId ?? (null as unknown as number), Validators.required],
+    descricao: [this.data.compra?.descricao ?? '', [Validators.required, Validators.maxLength(255)]],
+    valorTotal: [this.data.compra?.valorTotal ?? (null as unknown as number), [Validators.required, Validators.min(0.01)]],
+    dataCompra: [this.data.compra?.dataCompra ?? toIsoDate(new Date()), Validators.required],
+    numeroParcelas: [this.data.compra?.numeroParcelas ?? 1, [Validators.required, Validators.min(1)]],
   });
 
   ngOnInit(): void {

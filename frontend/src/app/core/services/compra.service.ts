@@ -21,6 +21,10 @@ export class CompraService {
     return this.http.post<Compra>(this.baseUrl, request);
   }
 
+  atualizar(id: number, request: CompraRequest): Observable<Compra> {
+    return this.http.put<Compra>(`${this.baseUrl}/${id}`, request);
+  }
+
   deletar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }

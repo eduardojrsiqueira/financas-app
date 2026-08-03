@@ -40,6 +40,9 @@
               {{ item.parcela.numeroParcela }}/{{ item.compra.numeroParcelas }}
             </span>
           </div>
+          <button mat-icon-button matTooltip="Editar" (click)="editar(item.compra); $event.stopPropagation()">
+            <mat-icon>edit</mat-icon>
+          </button>
           <button
             mat-icon-button
             matTooltip="Duplicar para outros meses"
