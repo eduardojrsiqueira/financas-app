@@ -148,11 +148,18 @@ td.app-col-acoes {
 .app-cartao-grupo__header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 
   mat-icon {
     color: rgba(0, 0, 0, 0.5);
+  }
+
+  button {
+    mat-icon {
+      color: inherit;
+    }
   }
 }
 

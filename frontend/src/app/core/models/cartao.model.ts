@@ -12,3 +12,9 @@ export interface CartaoRequest {
   diaFechamento: number;
   diaVencimento: number;
 }
+
+export interface FaturaCartao {
+  cartaoId: number;
+  mesReferencia: string;
+  pago: boolean;
+}

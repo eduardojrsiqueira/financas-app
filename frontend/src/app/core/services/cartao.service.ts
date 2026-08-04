@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Cartao, CartaoRequest } from '../models/cartao.model';
+import { Cartao, CartaoRequest, FaturaCartao } from '../models/cartao.model';
 
 @Injectable({ providedIn: 'root' })
 export class CartaoService {
@@ -26,5 +26,13 @@ export class CartaoService {
 
   deletar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  listarFaturas(mes: string): Observable<FaturaCartao[]> {
+    return this.http.get<FaturaCartao[]>(`${this.baseUrl}/faturas`, { params: { mes } });
+  }
+
+  marcarFaturaComoPaga(cartaoId: number, mes: string): Observable<FaturaCartao> {
+    return this.http.patch<FaturaCartao>(`${this.baseUrl}/${cartaoId}/faturas/${mes}/pago`, {});
   }
 }

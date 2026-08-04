@@ -9,7 +9,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { forkJoin } from 'rxjs';
+import { FaturaCartao } from '../../core/models/cartao.model';
 import { Compra, Parcela } from '../../core/models/compra.model';
+import { CartaoService } from '../../core/services/cartao.service';
 import { CompraService } from '../../core/services/compra.service';
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog/confirm-dialog.component';
 import { formatarMesReferencia, mesAtual, mesDeData, sequenciaMeses, substituirMes } from '../../shared/date.util';
@@ -32,6 +34,7 @@ interface GrupoCartao {
   cartaoNome: string;
   itens: ItemCompraMes[];
   total: number;
+  faturaPaga: boolean;
 }
 
 @Component({
@@ -56,10 +59,12 @@ interface GrupoCartao {
 })
 export class ComprasListComponent implements OnInit {
   private readonly compraService = inject(CompraService);
+  private readonly cartaoService = inject(CartaoService);
   private readonly dialog = inject(MatDialog);
   private readonly notification = inject(NotificationService);
 
   private todasCompras: Compra[] = [];
+  private faturasPagas = new Map<number, boolean>();
   grupos: GrupoCartao[] = [];
   carregando = false;
   expandidaId: number | null = null;
@@ -76,10 +81,14 @@ export class ComprasListComponent implements OnInit {
 
   carregar(): void {
     this.carregando = true;
-    this.compraService.listar().subscribe({
-      next: (compras) => {
+    forkJoin({
+      compras: this.compraService.listar(),
+      faturas: this.cartaoService.listarFaturas(this.mesSelecionado),
+    }).subscribe({
+      next: ({ compras, faturas }) => {
         compras.forEach((compra) => compra.parcelas.sort((a, b) => a.numeroParcela - b.numeroParcela));
         this.todasCompras = compras;
+        this.aplicarFaturas(faturas);
         this.recalcularGrupos();
         this.carregando = false;
       },
@@ -92,8 +101,29 @@ export class ComprasListComponent implements OnInit {
 
   onMesChange(): void {
     if (this.mesSelecionado) {
-      this.recalcularGrupos();
+      this.cartaoService.listarFaturas(this.mesSelecionado).subscribe({
+        next: (faturas) => {
+          this.aplicarFaturas(faturas);
+          this.recalcularGrupos();
+        },
+        error: () => this.notification.erro('Não foi possível carregar o status das faturas.'),
+      });
     }
+  }
+
+  marcarFaturaPaga(grupo: GrupoCartao): void {
+    this.cartaoService.marcarFaturaComoPaga(grupo.cartaoId, this.mesSelecionado).subscribe({
+      next: () => {
+        this.notification.sucesso('Fatura marcada como paga.');
+        grupo.faturaPaga = true;
+        this.faturasPagas.set(grupo.cartaoId, true);
+      },
+      error: (err) => this.notification.erro(mensagemErro(err, 'Não foi possível marcar a fatura como paga.')),
+    });
+  }
+
+  private aplicarFaturas(faturas: FaturaCartao[]): void {
+    this.faturasPagas = new Map(faturas.map((fatura) => [fatura.cartaoId, fatura.pago]));
   }
 
   private recalcularGrupos(): void {
@@ -109,7 +139,13 @@ export class ComprasListComponent implements OnInit {
       }
       let grupo = grupos.get(compra.cartaoId);
       if (!grupo) {
-        grupo = { cartaoId: compra.cartaoId, cartaoNome: compra.cartaoNome, itens: [], total: 0 };
+        grupo = {
+          cartaoId: compra.cartaoId,
+          cartaoNome: compra.cartaoNome,
+          itens: [],
+          total: 0,
+          faturaPaga: this.faturasPagas.get(compra.cartaoId) ?? false,
+        };
         grupos.set(compra.cartaoId, grupo);
       }
       grupo.itens.push({ compra, parcela });

@@ -23,6 +23,20 @@
     <div class="app-cartao-grupo__header">
       <mat-icon>credit_card</mat-icon>
       <span class="app-cartao-grupo__nome">{{ grupo.cartaoNome }}</span>
+      <mat-chip-set>
+        <mat-chip [class]="grupo.faturaPaga ? 'app-chip--quitado' : 'app-chip--pendente'">
+          {{ grupo.faturaPaga ? 'Fatura paga' : 'Fatura pendente' }}
+        </mat-chip>
+      </mat-chip-set>
+      <button
+        mat-stroked-button
+        *ngIf="!grupo.faturaPaga"
+        matTooltip="Marcar fatura como paga"
+        (click)="marcarFaturaPaga(grupo)"
+      >
+        <mat-icon>task_alt</mat-icon>
+        Marcar como paga
+      </button>
       <span class="app-cartao-grupo__total">Total: {{ grupo.total | currency: 'BRL' }}</span>
     </div>
 
