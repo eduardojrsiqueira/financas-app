@@ -42,6 +42,7 @@ export class DashboardComponent implements OnInit {
   totalDespesas = 0;
   saldo = 0;
   saldoCompartilhado = 0;
+  saldoCompartilhadoDoMes = 0;
   totalCartoes = 0;
   cartoesBreakdown: { cartaoNome: string; total: number }[] = [];
   totalGastosRecorrentes = 0;
@@ -106,9 +107,19 @@ export class DashboardComponent implements OnInit {
           .filter((gasto) => gasto.direcao === 'ELA_PARA_EU')
           .reduce((soma, gasto) => soma + gasto.valor, 0);
         this.totalPendenteCompartilhado = this.pendenteEuParaEla + this.pendenteElaParaEu;
-
         this.saldoCompartilhado = this.pendenteElaParaEu - this.pendenteEuParaEla;
-        this.saldo = this.totalReceitas - this.totalDespesas + this.saldoCompartilhado;
+
+        // Saldo do mês considera TODOS os gastos compartilhados do mês (quitados + pendentes):
+        // tudo que me devem menos o que eu devo, sem excluir o que já foi quitado.
+        const totalEuParaElaMes = gastosCompartilhados
+          .filter((gasto) => gasto.direcao === 'EU_PARA_ELA')
+          .reduce((soma, gasto) => soma + gasto.valor, 0);
+        const totalElaParaEuMes = gastosCompartilhados
+          .filter((gasto) => gasto.direcao === 'ELA_PARA_EU')
+          .reduce((soma, gasto) => soma + gasto.valor, 0);
+        this.saldoCompartilhadoDoMes = totalElaParaEuMes - totalEuParaElaMes;
+
+        this.saldo = this.totalReceitas - this.totalDespesas + this.saldoCompartilhadoDoMes;
 
         this.carregando = false;
       },
