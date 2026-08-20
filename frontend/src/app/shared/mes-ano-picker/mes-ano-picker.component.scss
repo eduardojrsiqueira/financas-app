@@ -1,9 +1,11 @@
 .app-mes-ano-picker {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  width: 100%;
 
   mat-form-field {
-    flex: 1;
-    min-width: 120px;
+    flex: 1 1 110px;
+    min-width: 110px;
   }
 }
