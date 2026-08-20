@@ -22,7 +22,8 @@
   <span>Nenhum gasto compartilhado em {{ mesFormatado }}.</span>
 </div>
 
-<table mat-table [dataSource]="gastos" class="app-table mat-elevation-z1" *ngIf="!carregando && gastos.length > 0">
+<div class="app-table-wrapper" *ngIf="!carregando && gastos.length > 0">
+<table mat-table [dataSource]="gastos" class="app-table mat-elevation-z1">
   <ng-container matColumnDef="descricao">
     <th mat-header-cell *matHeaderCellDef>Descrição</th>
     <td mat-cell *matCellDef="let gasto">{{ gasto.descricao }}</td>
@@ -89,3 +90,4 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 </table>
+</div>

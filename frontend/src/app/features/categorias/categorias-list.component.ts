@@ -56,7 +56,7 @@ export class CategoriasListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(CategoriaFormDialogComponent, { data: {} });
+    const ref = this.dialog.open(CategoriaFormDialogComponent, { width: '480px', maxWidth: '95vw', data: {} });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -72,7 +72,11 @@ export class CategoriasListComponent implements OnInit {
   }
 
   editar(categoria: Categoria): void {
-    const ref = this.dialog.open(CategoriaFormDialogComponent, { data: { categoria } });
+    const ref = this.dialog.open(CategoriaFormDialogComponent, {
+      width: '480px',
+      maxWidth: '95vw',
+      data: { categoria },
+    });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;

@@ -123,6 +123,8 @@ export class LancamentosDialogComponent implements OnInit {
 
   duplicar(lancamento: LancamentoRecorrente): void {
     const ref = this.dialog.open(DuplicarDialogComponent, {
+      width: '420px',
+      maxWidth: '95vw',
       data: { titulo: 'Duplicar Lançamento', mesReferenciaOrigem: lancamento.mesReferencia },
     });
     ref.afterClosed().subscribe((resultado?: DuplicarDialogResultado) => {

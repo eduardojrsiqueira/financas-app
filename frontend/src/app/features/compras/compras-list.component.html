@@ -69,11 +69,11 @@
           </button>
         </button>
 
+        <div class="app-table-wrapper" *ngIf="expandidaId === item.compra.id">
         <table
           mat-table
           [dataSource]="item.compra.parcelas"
           class="app-table app-parcelas-table"
-          *ngIf="expandidaId === item.compra.id"
         >
           <ng-container matColumnDef="numeroParcela">
             <th mat-header-cell *matHeaderCellDef>Parcela</th>
@@ -97,6 +97,7 @@
             [class.app-parcela-row--atual]="row.mesReferencia === mesSelecionado"
           ></tr>
         </table>
+        </div>
       </div>
     </div>
   </div>

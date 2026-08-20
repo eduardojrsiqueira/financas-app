@@ -56,7 +56,7 @@ export class CartoesListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(CartaoFormDialogComponent, { data: {} });
+    const ref = this.dialog.open(CartaoFormDialogComponent, { width: '480px', maxWidth: '95vw', data: {} });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -72,7 +72,7 @@ export class CartoesListComponent implements OnInit {
   }
 
   editar(cartao: Cartao): void {
-    const ref = this.dialog.open(CartaoFormDialogComponent, { data: { cartao } });
+    const ref = this.dialog.open(CartaoFormDialogComponent, { width: '480px', maxWidth: '95vw', data: { cartao } });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;

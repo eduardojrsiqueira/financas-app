@@ -88,7 +88,11 @@ export class GastosCompartilhadosListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(GastoCompartilhadoFormDialogComponent, { data: {} });
+    const ref = this.dialog.open(GastoCompartilhadoFormDialogComponent, {
+      width: '480px',
+      maxWidth: '95vw',
+      data: {},
+    });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -104,7 +108,11 @@ export class GastosCompartilhadosListComponent implements OnInit {
   }
 
   editar(gasto: GastoCompartilhado): void {
-    const ref = this.dialog.open(GastoCompartilhadoFormDialogComponent, { data: { gasto } });
+    const ref = this.dialog.open(GastoCompartilhadoFormDialogComponent, {
+      width: '480px',
+      maxWidth: '95vw',
+      data: { gasto },
+    });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -132,6 +140,8 @@ export class GastosCompartilhadosListComponent implements OnInit {
 
   duplicar(gasto: GastoCompartilhado): void {
     const ref = this.dialog.open(DuplicarDialogComponent, {
+      width: '420px',
+      maxWidth: '95vw',
       data: { titulo: 'Duplicar Gasto Compartilhado', mesReferenciaOrigem: gasto.mesReferencia },
     });
     ref.afterClosed().subscribe((resultado?: DuplicarDialogResultado) => {

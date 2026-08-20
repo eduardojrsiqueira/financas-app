@@ -56,7 +56,7 @@ export class GastosRecorrentesListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(GastoRecorrenteFormDialogComponent, {});
+    const ref = this.dialog.open(GastoRecorrenteFormDialogComponent, { width: '480px', maxWidth: '95vw' });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;

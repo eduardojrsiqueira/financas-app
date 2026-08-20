@@ -78,7 +78,7 @@ export class ReceitasListComponent implements OnInit {
   }
 
   novo(): void {
-    const ref = this.dialog.open(ReceitaFormDialogComponent, { data: {} });
+    const ref = this.dialog.open(ReceitaFormDialogComponent, { width: '480px', maxWidth: '95vw', data: {} });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -94,7 +94,11 @@ export class ReceitasListComponent implements OnInit {
   }
 
   editar(receita: Receita): void {
-    const ref = this.dialog.open(ReceitaFormDialogComponent, { data: { receita } });
+    const ref = this.dialog.open(ReceitaFormDialogComponent, {
+      width: '480px',
+      maxWidth: '95vw',
+      data: { receita },
+    });
     ref.afterClosed().subscribe((request) => {
       if (!request) {
         return;
@@ -111,6 +115,8 @@ export class ReceitasListComponent implements OnInit {
 
   duplicar(receita: Receita): void {
     const ref = this.dialog.open(DuplicarDialogComponent, {
+      width: '420px',
+      maxWidth: '95vw',
       data: { titulo: 'Duplicar Receita', mesReferenciaOrigem: receita.mesReferencia },
     });
     ref.afterClosed().subscribe((resultado?: DuplicarDialogResultado) => {
