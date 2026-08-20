@@ -30,20 +30,35 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  gap: 0.25rem;
+
+  > button {
+    flex-shrink: 0;
+  }
 
   &__title {
     margin-left: 0.5rem;
     font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   &__spacer {
     flex: 1 1 auto;
+    min-width: 0.5rem;
   }
 
   &__usuario {
     margin-right: 0.5rem;
     font-size: 0.9rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  &__acao {
+    flex-shrink: 0;
   }
 }
 

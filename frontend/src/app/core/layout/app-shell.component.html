@@ -28,13 +28,13 @@
       <button mat-icon-button (click)="sidenav.toggle()" aria-label="Alternar menu">
         <mat-icon>menu</mat-icon>
       </button>
-      <span class="app-toolbar__title">Finanças App</span>
+      <span class="app-toolbar__title" *ngIf="!isHandset">Finanças App</span>
       <span class="app-toolbar__spacer"></span>
       <span class="app-toolbar__usuario" *ngIf="usuario() as u">Olá, {{ u.nome }}</span>
-      <button mat-icon-button routerLink="/perfil" matTooltip="Meu perfil" aria-label="Meu perfil">
+      <button mat-icon-button class="app-toolbar__acao" routerLink="/perfil" matTooltip="Meu perfil" aria-label="Meu perfil">
         <mat-icon>account_circle</mat-icon>
       </button>
-      <button mat-icon-button (click)="sair()" matTooltip="Sair" aria-label="Sair">
+      <button mat-icon-button class="app-toolbar__acao" (click)="sair()" matTooltip="Sair" aria-label="Sair">
         <mat-icon>logout</mat-icon>
       </button>
     </mat-toolbar>
