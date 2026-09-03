@@ -81,3 +81,26 @@
     </div>
   </mat-card>
 </div>
+
+<mat-card class="app-a-pagar-card" *ngIf="!carregando">
+  <div class="app-a-pagar-card__header">
+    <mat-icon>checklist</mat-icon>
+    <span class="app-a-pagar-card__titulo">A pagar em {{ mesFormatado }}</span>
+    <span class="app-a-pagar-card__total">{{ totalAPagar | currency: 'BRL' }}</span>
+  </div>
+
+  <div class="app-empty-state" *ngIf="aPagar.length === 0">
+    <mat-icon>task_alt</mat-icon>
+    <span>Nada pendente em {{ mesFormatado }}.</span>
+  </div>
+
+  <ul class="app-a-pagar-lista" *ngIf="aPagar.length > 0">
+    <li *ngFor="let item of aPagar">
+      <div class="app-a-pagar-lista__info">
+        <span class="app-a-pagar-lista__descricao">{{ item.descricao }}</span>
+        <span class="app-a-pagar-lista__tipo">{{ item.tipo }}</span>
+      </div>
+      <span class="app-a-pagar-lista__valor">{{ item.valor | currency: 'BRL' }}</span>
+    </li>
+  </ul>
+</mat-card>

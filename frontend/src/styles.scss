@@ -337,3 +337,77 @@ td.app-col-acoes {
   --mdc-snackbar-container-color: #b3261e;
   --mdc-snackbar-supporting-text-color: #fff;
 }
+
+.app-a-pagar-card {
+  display: block !important;
+  margin-top: 1rem;
+  padding: 1.25rem !important;
+}
+
+.app-a-pagar-card__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  mat-icon {
+    color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.app-a-pagar-card__titulo {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.app-a-pagar-card__total {
+  margin-left: auto;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.app-a-pagar-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+
+    &:first-child {
+      border-top: none;
+    }
+  }
+}
+
+.app-a-pagar-lista__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-a-pagar-lista__descricao {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-a-pagar-lista__tipo {
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.app-a-pagar-lista__valor {
+  font-weight: 600;
+  white-space: nowrap;
+  color: #b3261e;
+}

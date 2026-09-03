@@ -62,7 +62,7 @@ public class GastoRecorrenteService {
     @Transactional(readOnly = true)
     public List<LancamentoRecorrente> listarLancamentosPorGasto(Long gastoRecorrenteId) {
         buscarPorId(gastoRecorrenteId);
-        return lancamentoRecorrenteRepository.findByGastoRecorrenteId(gastoRecorrenteId);
+        return lancamentoRecorrenteRepository.findByGastoRecorrenteIdOrderByMesReferenciaAsc(gastoRecorrenteId);
     }
 
     public LancamentoRecorrente gerarLancamento(Long gastoRecorrenteId, YearMonth mesReferencia, BigDecimal valor) {

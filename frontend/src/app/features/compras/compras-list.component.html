@@ -21,6 +21,13 @@
 <div class="app-cartao-grupos" *ngIf="!carregando && grupos.length > 0">
   <div class="app-cartao-grupo" *ngFor="let grupo of grupos">
     <div class="app-cartao-grupo__header">
+      <button
+        mat-icon-button
+        (click)="alternarGrupo(grupo.cartaoId)"
+        [matTooltip]="grupoColapsado(grupo.cartaoId) ? 'Expandir' : 'Recolher'"
+      >
+        <mat-icon>{{ grupoColapsado(grupo.cartaoId) ? 'expand_more' : 'expand_less' }}</mat-icon>
+      </button>
       <mat-icon>credit_card</mat-icon>
       <span class="app-cartao-grupo__nome">{{ grupo.cartaoNome }}</span>
       <mat-chip-set>
@@ -40,7 +47,7 @@
       <span class="app-cartao-grupo__total">Total: {{ grupo.total | currency: 'BRL' }}</span>
     </div>
 
-    <div class="app-compras-list">
+    <div class="app-compras-list" *ngIf="!grupoColapsado(grupo.cartaoId)">
       <div class="app-compra-card mat-elevation-z1" *ngFor="let item of grupo.itens">
         <button class="app-compra-card__header" type="button" (click)="alternarExpansao(item.compra)">
           <mat-icon>{{ expandidaId === item.compra.id ? 'expand_less' : 'expand_more' }}</mat-icon>

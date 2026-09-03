@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSlideToggleModule, MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { forkJoin } from 'rxjs';
@@ -42,6 +43,7 @@ export interface LancamentosDialogData {
     MatInputModule,
     MatChipsModule,
     MatProgressSpinnerModule,
+    MatSlideToggleModule,
     MatTooltipModule,
     MesAnoPickerComponent,
   ],
@@ -56,8 +58,17 @@ export class LancamentosDialogComponent implements OnInit {
   lancamentos: LancamentoRecorrente[] = [];
   carregando = false;
   editandoId: number | null = null;
+  mostrarQuitados = false;
   readonly displayedColumns = ['mesReferencia', 'valor', 'pago', 'acoes'];
   readonly formatarMesReferencia = formatarMesReferencia;
+
+  get lancamentosExibidos(): LancamentoRecorrente[] {
+    return this.mostrarQuitados ? this.lancamentos : this.lancamentos.filter((l) => !l.pago);
+  }
+
+  alternarMostrarQuitados(event: MatSlideToggleChange): void {
+    this.mostrarQuitados = event.checked;
+  }
 
   readonly form = this.fb.nonNullable.group({
     mesReferencia: [mesAtual(), Validators.required],

@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public interface LancamentoRecorrenteRepository extends JpaRepository<LancamentoRecorrente, Long> {
 
-    List<LancamentoRecorrente> findByGastoRecorrenteId(Long gastoRecorrenteId);
+    List<LancamentoRecorrente> findByGastoRecorrenteIdOrderByMesReferenciaAsc(Long gastoRecorrenteId);
 
     Optional<LancamentoRecorrente> findByGastoRecorrenteIdAndMesReferencia(Long gastoRecorrenteId,
                                                                             YearMonth mesReferencia);

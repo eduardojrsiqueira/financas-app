@@ -65,6 +65,7 @@ export class ComprasListComponent implements OnInit {
 
   private todasCompras: Compra[] = [];
   private faturasPagas = new Map<number, boolean>();
+  private gruposColapsados = new Set<number>();
   grupos: GrupoCartao[] = [];
   carregando = false;
   expandidaId: number | null = null;
@@ -163,6 +164,18 @@ export class ComprasListComponent implements OnInit {
 
   alternarExpansao(compra: Compra): void {
     this.expandidaId = this.expandidaId === compra.id ? null : compra.id;
+  }
+
+  grupoColapsado(cartaoId: number): boolean {
+    return this.gruposColapsados.has(cartaoId);
+  }
+
+  alternarGrupo(cartaoId: number): void {
+    if (this.gruposColapsados.has(cartaoId)) {
+      this.gruposColapsados.delete(cartaoId);
+    } else {
+      this.gruposColapsados.add(cartaoId);
+    }
   }
 
   novo(): void {
