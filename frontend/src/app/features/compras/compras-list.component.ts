@@ -155,8 +155,8 @@ export class ComprasListComponent implements OnInit {
     for (const grupo of grupos.values()) {
       grupo.itens.sort(
         (a, b) =>
-          a.compra.categoriaNome.localeCompare(b.compra.categoriaNome) ||
-          b.compra.dataCompra.localeCompare(a.compra.dataCompra),
+          a.compra.dataCompra.localeCompare(b.compra.dataCompra) ||
+          a.compra.descricao.localeCompare(b.compra.descricao),
       );
     }
     return Array.from(grupos.values()).sort((a, b) => a.cartaoNome.localeCompare(b.cartaoNome));
