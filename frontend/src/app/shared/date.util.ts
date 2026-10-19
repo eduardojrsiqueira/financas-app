@@ -20,6 +20,11 @@ export function toIsoDate(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+export function fromIsoDate(dataIso: string): Date {
+  const [ano, mes, dia] = dataIso.slice(0, 10).split('-').map(Number);
+  return new Date(ano, mes - 1, dia);
+}
+
 export function mesAtual(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;

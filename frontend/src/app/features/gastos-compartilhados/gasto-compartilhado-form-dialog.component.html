@@ -17,7 +17,18 @@
 
     <mat-form-field appearance="outline" class="app-form-field">
       <mat-label>Data</mat-label>
-      <input matInput type="date" formControlName="data" />
+      <input
+        matInput
+        [matDatepicker]="picker"
+        formControlName="data"
+        placeholder="dd/mm/aaaa"
+        [readonly]="celular"
+        (click)="celular && picker.open()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker [touchUi]="celular"></mat-datepicker>
+      <mat-error *ngIf="form.controls.data.hasError('required')">Informe a data</mat-error>
+      <mat-error *ngIf="form.controls.data.hasError('matDatepickerParse')">Data inválida (dd/mm/aaaa)</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="app-form-field">
