@@ -1,6 +1,12 @@
 <div class="app-page-header">
   <h1>Dashboard — {{ mesFormatado }}</h1>
-  <app-mes-ano-picker [(ngModel)]="mesSelecionado" (ngModelChange)="onMesChange()"></app-mes-ano-picker>
+  <div class="app-page-header__actions">
+    <app-mes-ano-picker [(ngModel)]="mesSelecionado" (ngModelChange)="onMesChange()"></app-mes-ano-picker>
+    <button mat-stroked-button type="button" (click)="exportarMd()" [disabled]="!podeExportar">
+      <mat-icon>download</mat-icon>
+      Exportar .md
+    </button>
+  </div>
 </div>
 
 <div class="app-loading" *ngIf="carregando">
